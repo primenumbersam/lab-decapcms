@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   tagline = "Home Fragrance & Aromatherapy"
   brandValue = "Relax & Focus"
-  announcement = "LAROE — Home Fragrance & Aromatherapy for Relax & Focus"
+  announcement = "삼순동순 느좋 향 좋문 좋소기업"
 
 [[menu.main]]
   name = "Home"
