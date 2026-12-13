@@ -75,12 +75,42 @@ img {
 
 .nav-link {
   color: var(--color-text-secondary);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
   color: var(--color-text-primary);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-brand-green);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open .nav-toggle-bar:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle-bar:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
 /* Main */
@@ -168,7 +198,7 @@ img {
 }
 
 .section-title {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
   color: var(--color-text-primary);
 }
 
@@ -320,7 +350,7 @@ img {
 }
 
 .detail-title {
-  font-size: 2.5rem;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
   color: var(--color-text-primary);
   margin: 0.5rem 0 0.75rem;
 }
@@ -411,14 +441,105 @@ img {
   }
 }
 
+@media (max-width: 768px) {
+  .header-inner {
+    height: 60px;
+  }
+
+  .site-logo {
+    font-size: 1.5rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--color-bg-primary);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.5rem 1.5rem 1rem;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-bg-secondary);
+  }
+
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+}
+
 @media (max-width: 600px) {
+  .container {
+    padding: 0 1.125rem;
+  }
+
+  .announcement-bar {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .site-nav {
+    padding: 0.5rem 1.125rem 1rem;
+  }
+
+  .hero {
+    padding: 3.25rem 0;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-bar {
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 0.9rem;
+  }
+
   .product-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
-  .site-nav {
-    gap: 1.25rem;
+
+  .breadcrumb {
+    padding: 1rem 0;
   }
-  .hero {
-    padding: 3.5rem 0;
+
+  .product-detail {
+    gap: 1.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-footer {
+    padding: 2.25rem 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 }
