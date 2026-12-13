@@ -1,0 +1,42 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Local development proxy server
+local_backend: true
+
+publish_mode: editorial_workflow
+
+media_folder: "static/images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    delete: false
+    format: "frontmatter"
+    files:
+      - label: "Home Page"
+        name: "homepage"
+        file: "content/_index.md"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Description", name: "description", widget: "string", required: false}
+          - {label: "Body", name: "body", widget: "markdown", required: false}
+
+  - name: "products"
+    label: "Products"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    fields:
+      - {label: "Product Name", name: "title", widget: "string"}
+      - {label: "Category", name: "category", widget: "select", options: ["Home Care", "Personal Care"]}
+      - {label: "Scent", name: "scent", widget: "string"}
+      - {label: "Volume (ml)", name: "volume", widget: "number", value_type: "int", min: 1}
+      - {label: "Price (USD)", name: "price", widget: "number", value_type: "int", min: 0}
+      - {label: "Image", name: "image", widget: "image"}
+      - {label: "Sort Weight", name: "weight", widget: "number", value_type: "int", default: 10}
+      - {label: "Short Description", name: "description", widget: "text"}
+      - {label: "Details", name: "body", widget: "markdown", required: false}

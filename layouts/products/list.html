@@ -1,0 +1,66 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="brand-label hero-eyebrow">{{ .Site.Params.tagline }}</p>
+        <h1 class="heading-editorial section-title">{{ .Title }}</h1>
+      </div>
+      <span class="product-meta" id="product-count">{{ len .Pages }} Products</span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter by category">
+      <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="home-care">Home Care</button>
+      <button type="button" class="filter-btn" data-filter="personal-care">Personal Care</button>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      {{ range .Pages.ByWeight }}
+        {{ partial "product-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#product-grid .product-card');
+    const countEl = document.getElementById('product-count');
+
+    function applyFilter(category) {
+      let visible = 0;
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      buttons.forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === category);
+      });
+      if (countEl) {
+        countEl.textContent = `${visible} ${visible === 1 ? 'Product' : 'Products'}`;
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.filter;
+        const url = new URL(window.location);
+        if (category === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', category);
+        }
+        window.history.replaceState({}, '', url);
+        applyFilter(category);
+      });
+    });
+
+    const initial = new URLSearchParams(window.location.search).get('category') || 'all';
+    const valid = ['all', 'home-care', 'personal-care'];
+    applyFilter(valid.includes(initial) ? initial : 'all');
+  })();
+</script>
+{{ end }}

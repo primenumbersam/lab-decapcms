@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <p class="brand-label hero-eyebrow">{{ .Site.Params.tagline }}</p>
+    <h1 class="heading-editorial hero-title">{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="body-text hero-subtitle">{{ . }}</p>
+    {{ end }}
+    <a href="{{ "/products/" | relURL }}" class="btn-primary">Explore Collection</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="heading-editorial section-title">Featured Essentials</h2>
+      <a href="{{ "/products/" | relURL }}" class="section-link">View All Products</a>
+    </div>
+    <div class="product-grid">
+      {{ range (where .Site.RegularPages "Section" "products").ByWeight }}
+        {{ partial "product-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,48 @@
+{{ define "main" }}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ "/" | relURL }}">Home</a> /
+    <a href="{{ "/products/" | relURL }}">Shop</a> /
+    <span>{{ .Title }}</span>
+  </nav>
+
+  <div class="product-detail">
+    <div class="detail-image-wrap">
+      {{ with .Params.image }}
+      <img src="{{ . }}" alt="{{ $.Title }}" />
+      {{ end }}
+    </div>
+
+    <div class="detail-info">
+      <div class="brand-label product-category">{{ .Params.category }}</div>
+      <h1 class="heading-editorial detail-title">{{ .Title }}</h1>
+      <div class="detail-price">${{ .Params.price }}</div>
+
+      {{ with .Description }}
+      <p class="body-text detail-summary">{{ . }}</p>
+      {{ end }}
+
+      <div class="detail-specs">
+        <div class="spec-row">
+          <span class="spec-label">Category</span>
+          <span class="spec-value">{{ .Params.category }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Scent</span>
+          <span class="spec-value">{{ .Params.scent }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Volume</span>
+          <span class="spec-value">{{ .Params.volume }} ml</span>
+        </div>
+      </div>
+
+      {{ with .Content }}
+      <div class="body-text detail-body">{{ . }}</div>
+      {{ end }}
+
+      <a href="{{ "/products/" | relURL }}?category={{ .Params.category | urlize }}" class="btn-outline">Back to {{ .Params.category }}</a>
+    </div>
+  </div>
+</div>
+{{ end }}

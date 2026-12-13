@@ -1,0 +1,7 @@
+public
+resources
+.hugo_build.lock
+dist
+node_modules
+temp
+.DS_Store

@@ -1,0 +1,38 @@
+baseURL = "https://lab-decapcms.netlify.app/"
+locale = "en-US"
+title = "LAROE"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Home Fragrance & Aromatherapy"
+  brandValue = "Relax & Focus"
+  announcement = "LAROE — Home Fragrance & Aromatherapy for Relax & Focus"
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  name = "Shop All"
+  url = "/products/"
+  weight = 20
+
+[[menu.main]]
+  name = "Home Care"
+  url = "/products/"
+  weight = 30
+  [menu.main.params]
+    category = "home-care"
+
+[[menu.main]]
+  name = "Personal Care"
+  url = "/products/"
+  weight = 40
+  [menu.main.params]
+    category = "personal-care"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

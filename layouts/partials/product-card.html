@@ -1,0 +1,15 @@
+{{ $catSlug := .Params.category | urlize }}
+<article class="product-card" data-category="{{ $catSlug }}">
+  <a href="{{ .RelPermalink }}">
+    <div class="product-image-wrap">
+      {{ with .Params.image }}
+      <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+      {{ end }}
+    </div>
+    <div class="brand-label product-category">{{ .Params.category }}</div>
+    <h3 class="product-title">{{ .Title }}</h3>
+    <div class="product-meta">{{ .Params.scent }} · {{ .Params.volume }} ml</div>
+    <p class="product-desc">{{ .Description }}</p>
+    <div class="product-price">${{ .Params.price }}</div>
+  </a>
+</article>
